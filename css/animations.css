@@ -1,0 +1,146 @@
+/* =========================================================
+   ANIMATIONS.CSS — Keyframes & initial states
+   GSAP / ScrollTrigger handles the scroll-driven parts.
+   These handle initial states and CSS-only transitions.
+   ========================================================= */
+
+/* ── Hide cursor until JS has positioned them ── */
+.cursor-dot,
+.cursor-ring { opacity: 0; }
+
+/* ── Initial states set by JS before animation ── */
+
+/* Hero text starts scaled down (GSAP sets this via JS) */
+.hero-text-init {
+  transform: scale(0.6);
+}
+
+/* Hero photo initial state — JS uses gsap.to for scroll-tied opacity */
+.hero-photo {
+  opacity: 0;
+}
+
+/* Pill tags — hidden until hero load animation fires */
+.hero-tags {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Stats — hidden until load animation fires */
+.hero-stats {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Works grid cards — hidden before ScrollTrigger reveals them */
+.work-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Services work label initial state */
+.services-work-label {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* Bio section fade */
+.bio-inner {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/* Process rows — subtle initial fade */
+.process-row {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Contact section elements */
+.contact-eyebrow,
+.contact-heading,
+.contact-actions,
+.contact-info,
+.socials-row {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* ── CSS keyframes for loader / micro-animations ── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 75, 219, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(91, 75, 219, 0); }
+}
+
+/* Hover pulse on CTA buttons */
+.btn-filled:focus-visible {
+  animation: pulse-border 1.4s ease infinite;
+}
+
+/* Nav link underline sweep */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--text);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after { width: 100%; }
+
+/* Work card image zoom transition (defined here, triggered via .work-card:hover in style.css) */
+.work-card-img img {
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Process row transition (base, active state handled in style.css) */
+.process-row {
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* Fan-card box-shadow only — transform handled entirely by GSAP */
+.fan-card {
+  transition: box-shadow 0.45s ease;
+  cursor: pointer;
+}
+
+.fan-card:hover {
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* Selection color */
+::selection {
+  background: var(--accent-purple);
+  color: #fff;
+}
